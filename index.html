@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Door sign-in test</title><style>
+  * { box-sizing: border-box; } [hidden] { display: none !important; }
+  body { margin: 0; font: 18px/1.45 "Segoe UI", system-ui, sans-serif; color: #12212e; background: #fff; }
+  header { background: #0b4f8a; color: #fff; padding: 14px 16px; } header div, main { max-width: 520px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0; } h2 { font-size: 24px; margin: 0; } p { margin: 0; }
+  main { padding: 20px 16px; } section { display: grid; gap: 16px; }
+  label { display: grid; gap: 6px; font-weight: 600; }
+  input { font: inherit; width: 100%; min-height: 52px; padding: 10px 12px; border: 2px solid #8fa1af; border-radius: 4px; }
+  #code { font-size: 28px; letter-spacing: 6px; }
+  button { font: inherit; font-weight: 700; min-height: 52px; padding: 8px 16px; border: 2px solid #0b4f8a; border-radius: 4px; background: #fff; color: #0b4f8a; }
+  button.main { background: #0b4f8a; color: #fff; } button:disabled { opacity: .5; }
+  :focus-visible { outline: 3px solid #ffd84a; outline-offset: 2px; }
+  .plate { background: #0b4f8a; color: #fff; padding: 18px; border-radius: 8px; font-size: 30px; font-weight: 800; }
+  .private { background: #e6f0f9; padding: 14px; border-radius: 4px; }
+  #say { min-height: 1.5em; margin-bottom: 12px; font-weight: 600; } .bad { color: #a3131d; }
+</style></head><body>
+<header><div><h1>Door sign-in test</h1></div></header>
+<main>
+  <p id="say" role="status">Opening...</p>
+  <section id="one" hidden><h2>Sign in</h2>
+    <label>Your email<input id="email" type="email" autocomplete="email"></label>
+    <button id="send" class="main">Email me a code</button></section>
+  <section id="two" hidden><h2>Type your code</h2>
+    <p>If that email is on the list, a 6-digit code is on its way. Check your spam folder if you don't see it.</p>
+    <label>6-digit code<input id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label>
+    <button id="go" class="main">Sign in</button><button id="back">Use a different email or get a new code</button></section>
+  <section id="in" hidden><h2 id="hello"></h2><p id="until"></p>
+    <div class="plate" id="address"></div><p id="people"></p><p id="note"></p>
+    <div class="private" id="private"></div>
+    <button id="again">Check my access again</button><button id="out">Sign out</button></section>
+</main><script>
+  var APP_LINK = 'https://script.google.com/macros/s/AKfycbwpoZkdk74q3OOUxc4m5MIoMYXyEgndySfeX-PK5y6bd8N7-NzfdIk-JotL8a8lu9gO/exec';
+  var phoneKey = '', email = '';
+  function el(id) { return document.getElementById(id); }
+  function say(text, bad) { el('say').textContent = text || ''; el('say').className = bad ? 'bad' : ''; }
+  function show(id) { ['one', 'two', 'in'].forEach(function (x) { el(x).hidden = x !== id; }); }
+  function read() { try { return localStorage.getItem('wardDoorTestKey') || ''; } catch (e) { return ''; } }
+  function keep(v) { try { if (v) localStorage.setItem('wardDoorTestKey', v); else localStorage.removeItem('wardDoorTestKey'); return true; } catch (e) { return false; } }
+  function call(name) {
+    var args = [].slice.call(arguments, 1);
+    if (APP_LINK) return fetch(APP_LINK, { method: 'POST', credentials: 'omit', redirect: 'follow', body: JSON.stringify({ job: name, args: args }) })
+      .then(function (r) { return r.json(); }).then(function (a) { if (a.error) throw new Error(a.error); return a.result; });
+    return new Promise(function (yes, no) { var run = google.script.run.withSuccessHandler(yes).withFailureHandler(no); run[name].apply(run, args); });
+  }
+  function work(job) {
+    var all = document.querySelectorAll('button');
+    all.forEach(function (b) { b.disabled = true; }); say('Working...');
+    return job().catch(function (e) { say(e.message, true); }).then(function () { all.forEach(function (b) { b.disabled = false; }); });
+  }
+  function inside(v) {
+    el('hello').textContent = 'Hello, ' + v.name;
+    el('until').textContent = 'You are signed in as: ' + v.role + '. This lasts until ' + new Date(v.ends).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '.';
+    el('address').textContent = v.door.address; el('people').textContent = v.door.people; el('note').textContent = v.door.note;
+    el('private').hidden = !v.privatePart; el('private').textContent = v.privatePart || '';
+    show('in');
+  }
+  function refresh(message) {
+    return call('openApp', phoneKey).then(function (r) {
+      if (r.ok) { inside(r.view); say(message); return; }
+      phoneKey = ''; keep(''); show('one'); say('You are signed out, or your access was removed.', true);
+    });
+  }
+  el('send').onclick = function () { work(function () { email = el('email').value; return call('askForCode', email).then(function () { say(''); el('code').value = ''; show('two'); el('code').focus(); }); }); };
+  el('go').onclick = function () { work(function () { return call('signIn', email, el('code').value).then(function (r) {
+    if (!r.ok) { say('That code did not work. Check it, or get a new one.', true); return; }
+    phoneKey = r.key; var kept = keep(phoneKey); inside(r.view);
+    say(kept ? 'Signed in.' : 'Signed in, but this browser would not remember you.', !kept);
+  }); }); };
+  el('email').onkeydown = function (e) { if (e.key === 'Enter') el('send').click(); };
+  el('code').onkeydown = function (e) { if (e.key === 'Enter') el('go').click(); };
+  el('back').onclick = function () { show('one'); say(''); };
+  el('again').onclick = function () { work(function () { return refresh('Checked. You still have access.'); }); };
+  el('out').onclick = function () { work(function () { return call('signOut', phoneKey).then(function () { phoneKey = ''; keep(''); show('one'); say('You are signed out.'); }); }); };
+  phoneKey = read();
+  if (phoneKey) work(function () { return refresh('This phone remembered you.'); }); else { show('one'); say(''); }
+</script></body></html>
