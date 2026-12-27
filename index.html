@@ -1,77 +1,229 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Door sign-in test</title><style>
-  * { box-sizing: border-box; } [hidden] { display: none !important; }
-  body { margin: 0; font: 18px/1.45 "Segoe UI", system-ui, sans-serif; color: #12212e; background: #fff; }
-  header { background: #0b4f8a; color: #fff; padding: 14px 16px; } header div, main { max-width: 520px; margin: 0 auto; }
-  h1 { font-size: 22px; margin: 0; } h2 { font-size: 24px; margin: 0; } p { margin: 0; }
-  main { padding: 20px 16px; } section { display: grid; gap: 16px; }
-  label { display: grid; gap: 6px; font-weight: 600; }
-  input { font: inherit; width: 100%; min-height: 52px; padding: 10px 12px; border: 2px solid #8fa1af; border-radius: 4px; }
-  #code { font-size: 28px; letter-spacing: 6px; }
-  button { font: inherit; font-weight: 700; min-height: 52px; padding: 8px 16px; border: 2px solid #0b4f8a; border-radius: 4px; background: #fff; color: #0b4f8a; }
-  button.main { background: #0b4f8a; color: #fff; } button:disabled { opacity: .5; }
-  :focus-visible { outline: 3px solid #ffd84a; outline-offset: 2px; }
-  .plate { background: #0b4f8a; color: #fff; padding: 18px; border-radius: 8px; font-size: 30px; font-weight: 800; }
-  .private { background: #e6f0f9; padding: 14px; border-radius: 4px; }
-  #say { min-height: 1.5em; margin-bottom: 12px; font-weight: 600; } .bad { color: #a3131d; }
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Door list</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1822);--ink:light-dark(#12212e,#eaf1f6);--soft:light-dark(#4b5c69,#a9bac7);--line:light-dark(#cdd6dd,#2f4353);--sign:light-dark(#0b4f8a,#0d5798);--link:light-dark(#0b4f8a,#8cc4f4);--tint:light-dark(#e6f0f9,#16303f);--yel:light-dark(#ffd84a,#f3c93a);--red:#b3141f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Overpass,"Segoe UI",sans-serif;padding-bottom:88px;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}h1{font-size:22px}h2{font-size:21px;line-height:1.2}h3{font-size:17px}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+header{background:var(--sign);color:#fff;padding:10px 16px}header div{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header button{background:none;border:0;color:#fff;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+main{max-width:760px;margin:auto;padding:18px 16px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:2}
+nav button{flex:1 1 auto;max-width:180px;min-height:62px;border:0;border-top:5px solid transparent;background:none;color:var(--soft);font-size:15px;white-space:nowrap;padding:4px 2px}nav button.on{border-color:var(--sign);color:var(--link);font-weight:700}
+nav b{background:var(--yel);color:#12212e;border-radius:10px;padding:1px 7px;font-size:13px;margin-left:5px}
+input,select,textarea{width:100%;min-height:48px;border:2px solid var(--line);border-radius:4px;background:var(--bg);padding:9px 12px}textarea{min-height:84px;resize:vertical}
+label{display:grid;gap:4px;font-weight:600;font-size:15px}label>*{font-weight:400;font-size:17px}
+.btn{min-height:48px;border:2px solid var(--sign);background:var(--bg);color:var(--link);border-radius:4px;padding:8px 16px;font-weight:700}.main{background:var(--sign);color:#fff}.plain{border:0;background:none;color:var(--link);min-height:44px;padding:4px 0;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-align:left}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.btw{justify-content:space-between}.soft{color:var(--soft);font-size:15px}.stack{display:grid;gap:10px}
+.list{display:grid;border-top:1px solid var(--line)}.list>*{border:0;border-bottom:1px solid var(--line)}
+.door{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;text-align:left;background:none;padding:11px 0;min-height:60px;align-items:center}.door b{font-size:18px}.door:hover b{text-decoration:underline}.door .r{text-align:right}
+.tag{display:inline-block;font-size:14px;font-weight:700;border-radius:3px;padding:2px 8px;background:var(--tint)}.tag.y{background:var(--yel);color:#12212e}.tag.x{background:var(--red);color:#fff}
+.plate{background:var(--sign);color:#fff;border-radius:8px;padding:20px 18px 16px;box-shadow:inset 0 0 0 4px var(--sign),inset 0 0 0 6px #fff}.plate h2{font-size:clamp(30px,9vw,46px);font-weight:800;line-height:1.05}.plate p{margin-top:6px}
+.stop{background:var(--red);color:#fff;padding:14px 16px;border-radius:4px;font-size:18px}.stop b{display:block;font-size:22px}
+@media(max-width:430px){nav button{font-size:13px}nav b{margin-left:3px;padding:1px 5px;font-size:12px}}.two{flex-wrap:nowrap}@media(max-width:430px){.two button{font-size:14px;padding:4px 9px}}.cue{color:var(--link);text-decoration:underline;text-underline-offset:3px;font-weight:600}.person{display:grid;gap:4px;padding:10px 0}.priv{background:var(--tint);padding:16px;border-radius:4px;display:grid;gap:18px}.priv section{display:grid;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;overflow-x:auto;padding:3px}.chips button{flex:none;min-height:44px;border:2px solid var(--line);background:none;border-radius:4px;padding:4px 12px}.chips .on{background:var(--sign);border-color:var(--sign);color:#fff;font-weight:700}
+.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px 14px}.mapsec{display:grid;gap:8px;align-content:start}svg{width:100%;display:block;background:light-dark(#eef3ec,#13232c);border-radius:4px}svg text{font-weight:700;pointer-events:none;text-anchor:middle;fill:var(--ink)}svg .w{fill:#fff}.road{fill:light-dark(#d3d9de,#43545f)}.st{fill:none;stroke:light-dark(#d3d9de,#43545f);stroke-width:26;stroke-linejoin:round;stroke-linecap:round}.lot{fill:light-dark(#dbe9f5,#1d3a50)}.gray{fill:light-dark(#d9dcd6,#33434c)}.tap{cursor:pointer}.tap:focus{outline:none}.house{fill:light-dark(#fff,#0c1822);stroke:light-dark(#5f93bf,#6ea3cc);stroke-width:2}.big{fill:var(--sign)}.tap:hover .house,.tap:hover .big,.tap:focus-visible .house,.tap:focus-visible .big{stroke:#f0b400;stroke-width:4}.unit{fill:none;stroke:#fff;stroke-opacity:.3;stroke-width:1}.fwy{fill:light-dark(#56636d,#6b7a85)}.dash{fill:none;stroke:#ffd84a;stroke-width:3;stroke-dasharray:14 10}
+dialog{border:0;border-radius:8px;width:min(560px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:auto;padding:18px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0009}dialog form{display:grid;gap:14px}
+.pick{display:grid;gap:8px}.pick label{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:4px;min-height:52px;padding:8px 14px;font-size:17px}.pick label:has(:checked){border-color:var(--sign);background:var(--tint)}.pick input{width:22px;min-height:22px;height:22px;accent-color:var(--sign);flex:none}
+.edit{display:grid;grid-template-columns:1fr;justify-items:stretch;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}summary::before{content:"+";width:22px;font-size:22px}[open]>summary::before{content:"–"}
+#toast{position:fixed;inset:auto 16px 76px;max-width:728px;margin:auto;background:var(--ink);color:var(--bg);padding:13px 16px;border-radius:4px;z-index:3}#toast:empty{display:none}
 </style></head><body>
-<header><div><h1>Door sign-in test</h1></div></header>
-<main>
-  <p id="say" role="status">Opening...</p>
-  <section id="one" hidden><h2>Sign in</h2>
-    <label>Your email<input id="email" type="email" autocomplete="email"></label>
-    <button id="send" class="main">Email me a code</button></section>
-  <section id="two" hidden><h2>Type your code</h2>
-    <p>If that email is on the list, a 6-digit code is on its way. Check your spam folder if you don't see it.</p>
-    <label>6-digit code<input id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label>
-    <button id="go" class="main">Sign in</button><button id="back">Use a different email or get a new code</button></section>
-  <section id="in" hidden><h2 id="hello"></h2><p id="until"></p>
-    <div class="plate" id="address"></div><p id="people"></p><p id="note"></p>
-    <div class="private" id="private"></div>
-    <button id="again">Check my access again</button><button id="out">Sign out</button></section>
-</main><script>
-  var APP_LINK = 'https://script.google.com/macros/s/AKfycbwpoZkdk74q3OOUxc4m5MIoMYXyEgndySfeX-PK5y6bd8N7-NzfdIk-JotL8a8lu9gO/exec';
-  var phoneKey = '', email = '';
-  function el(id) { return document.getElementById(id); }
-  function say(text, bad) { el('say').textContent = text || ''; el('say').className = bad ? 'bad' : ''; }
-  function show(id) { ['one', 'two', 'in'].forEach(function (x) { el(x).hidden = x !== id; }); }
-  function read() { try { return localStorage.getItem('wardDoorTestKey') || ''; } catch (e) { return ''; } }
-  function keep(v) { try { if (v) localStorage.setItem('wardDoorTestKey', v); else localStorage.removeItem('wardDoorTestKey'); return true; } catch (e) { return false; } }
-  function call(name) {
-    var args = [].slice.call(arguments, 1);
-    if (APP_LINK) return fetch(APP_LINK, { method: 'POST', credentials: 'omit', redirect: 'follow', body: JSON.stringify({ job: name, args: args }) })
-      .then(function (r) { return r.json(); }).then(function (a) { if (a.error) throw new Error(a.error); return a.result; });
-    return new Promise(function (yes, no) { var run = google.script.run.withSuccessHandler(yes).withFailureHandler(no); run[name].apply(run, args); });
-  }
-  function work(job) {
-    var all = document.querySelectorAll('button');
-    all.forEach(function (b) { b.disabled = true; }); say('Working...');
-    return job().catch(function (e) { say(e.message, true); }).then(function () { all.forEach(function (b) { b.disabled = false; }); });
-  }
-  function inside(v) {
-    el('hello').textContent = 'Hello, ' + v.name;
-    el('until').textContent = 'You are signed in as: ' + v.role + '. This lasts until ' + new Date(v.ends).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '.';
-    el('address').textContent = v.door.address; el('people').textContent = v.door.people; el('note').textContent = v.door.note;
-    el('private').hidden = !v.privatePart; el('private').textContent = v.privatePart || '';
-    show('in');
-  }
-  function refresh(message) {
-    return call('openApp', phoneKey).then(function (r) {
-      if (r.ok) { inside(r.view); say(message); return; }
-      phoneKey = ''; keep(''); show('one'); say('You are signed out, or your access was removed.', true);
-    });
-  }
-  el('send').onclick = function () { work(function () { email = el('email').value; return call('askForCode', email).then(function () { say(''); el('code').value = ''; show('two'); el('code').focus(); }); }); };
-  el('go').onclick = function () { work(function () { return call('signIn', email, el('code').value).then(function (r) {
-    if (!r.ok) { say('That code did not work. Check it, or get a new one.', true); return; }
-    phoneKey = r.key; var kept = keep(phoneKey); inside(r.view);
-    say(kept ? 'Signed in.' : 'Signed in, but this browser would not remember you.', !kept);
-  }); }); };
-  el('email').onkeydown = function (e) { if (e.key === 'Enter') el('send').click(); };
-  el('code').onkeydown = function (e) { if (e.key === 'Enter') el('go').click(); };
-  el('back').onclick = function () { show('one'); say(''); };
-  el('again').onclick = function () { work(function () { return refresh('Checked. You still have access.'); }); };
-  el('out').onclick = function () { work(function () { return call('signOut', phoneKey).then(function () { phoneKey = ''; keep(''); show('one'); say('You are signed out.'); }); }); };
-  phoneKey = read();
-  if (phoneKey) work(function () { return refresh('This phone remembered you.'); }); else { show('one'); say(''); }
+<header><div><h1 id="name">Door list</h1><button id="out" hidden>Sign out</button></div></header>
+<main id="main"></main><div id="toast" role="status"></div><nav id="nav"></nav><dialog id="box"></dialog>
+<script>
+{
+const $=i=>document.getElementById(i);
+function h(tag,p,...kids){const n=document.createElement(tag);for(const k in p||{}){if(k==='on')n.addEventListener('click',p[k]);else if(k==='cls')n.className=p[k];else if(k in n&&k!=='list')n[k]=p[k];else n.setAttribute(k,p[k])}
+ for(const c of kids.flat(9))if(c||c===0)n.append(c);return n}
+const btn=(t,on,cls='')=>h('button',{type:'button',cls:'btn '+cls,on},t),plain=(t,on)=>h('button',{type:'button',cls:'plain',on},t);
+const AGES=Object.fromEntries([['Nursery','birth to 2'],['Primary','3 to 11'],['Youth','12 to 17'],['Young adult','18 to 35'],['Adult','36 to 64'],['Older adult','65 and up'],['Not sure','']].map(([g,r])=>[g,r?g+' ('+r+')':g]));
+const ST={active:'Active member',away:'Member, not attending',other:'Member, attends another ward',calling:'Member, calling outside of ward',snowbird:'Member, snowbird',no:'Not a member',unsure:'Not sure'};
+
+const VIS={talk:'Talked with someone',none:'No answer',moved:'Moved out',vacant:'Looks vacant',stop:'Asked for no contact'};
+const GROUPS=['Not decided','Bishopric','Relief Society','Elders quorum','Primary','Young Women','Missionaries'];
+const P=(n,a,s)=>({n,a,s});
+/* This file is public. It holds only the look and the buttons: no names, addresses, notes or map.
+   Those come from the private sheet, and only after someone signs in. */
+const APP_LINK='https://script.google.com/macros/s/AKfycbwpoZkdk74q3OOUxc4m5MIoMYXyEgndySfeX-PK5y6bd8N7-NzfdIk-JotL8a8lu9gO/exec',KEEP='wardDoorTestKey';
+let AREAS={},MAP={sheets:[],pics:[]},KEY='',timer,loadedAt=0,busy=false;
+const fresh0=()=>({in:false,opening:false,role:'',who:'',title:'Door list',D:{},F:[],A:[],L:[],kind:'',lv:'all',ls:'31',lk:'all',tab:'find',door:'',area:'',view:'map',q:'',flt:'all',fg:'All',fs:'old'});
+let S=fresh0();
+/* Four levels: k = ward clerk, c = ward council, h = helper, v = view only. C() can see everything. W() can make changes.
+   These only decide which buttons show. The Google side checks every request itself. */
+const C=()=>S.role!=='h',W=()=>S.role!=='v',clerk=()=>S.role==='k',council=()=>S.role==='k'||S.role==='c';
+const addr=d=>/^#|^Man/.test(d.x)?AREAS[d.a][3]+(d.x[0]==='#'?' ':', ')+d.x:d.x;
+const where=d=>/^#|^Man/.test(d.x)?AREAS[d.a][1]:AREAS[d.a][0];
+const day=t=>new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),full=t=>day(t)+', '+new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+const names=d=>d.p.map(p=>p.n).join(', '),isM=s=>['active','away','other','calling','snowbird','member'].includes(s);
+const home=d=>{if(!d.p.length)return'';const m=d.p.filter(p=>isM(p.s)).length,n=d.p.filter(p=>p.s==='no').length;return m&&n||d.part&&d.p.some(p=>p.s==='unsure')?'Part-member home':m?'Member home':n===d.p.length?'No members':'Not sure yet'};
+/* 'member' means nobody has said yet which kind (from the old list). It can't be picked. */
+const stat=s=>s==='member'?'Member':ST[s];
+const empty=d=>['vacant','moved'].includes(d.last)?VIS[d.last]:d.t||d.old?'No names yet':'Not visited yet';
+const say=(t,long)=>{$('toast').textContent=t;clearTimeout(timer);if(!long)timer=setTimeout(()=>$('toast').textContent='',5000)};
+/* The ways to pull up homes by who lives there. 'part' looks at the whole home; the rest look for anyone of that type.
+   d.part is set when the old list says part-member family but not who is who. */
+const KINDS={active:'Active member',away:'Member, not attending',other:'Member, attends another ward',calling:'Member, calling outside of ward',snowbird:'Member, snowbird',member:'Member, no type picked yet',part:'Part-member home',no:'Not a member',unsure:'Not sure if a member'};
+const inKind=(d,k)=>k==='part'?home(d)==='Part-member home':d.p.some(p=>p.s===k),doors=n=>n+(n===1?' home':' homes');
+/* Remembers each screen, so the phone's own Back button works too */
+const SPOT=['tab','door','area','view','kind','q'],spot=()=>({...Object.fromEntries(SPOT.map(k=>[k,S[k]])),y:scrollY});
+let past=[spot()],here=0;
+const go=o=>{past[here]=spot();const was=SPOT.map(k=>S[k]).join('|');Object.assign(S,o);
+ if(SPOT.map(k=>S[k]).join('|')!==was){here++;past.length=here;past.push(spot());history.pushState({i:here},'')}draw();scrollTo(0,0)};
+const back=()=>{if(here>0)history.back();else go({door:'',area:''})};
+addEventListener('popstate',e=>{const i=(e.state||{}).i||0;if($('box').open)$('box').close();if(!past[i]||!S.in)return;past[here]=spot();here=i;const{y,...o}=past[i];Object.assign(S,o);draw();scrollTo(0,y)});
+const CHG={in:'New household',out:'Moved out',names:'New names',type:'New age or member type',stop:'No contact'};
+/* A no-contact request over a year old might be from someone who has moved */
+const stale=d=>d.stop&&d.stopT&&Date.now()-d.stopT>365*864e5;
+
+/* ---------- Talking to the private sheet ---------- */
+async function call(job,...args){let r;
+ try{r=await(await fetch(APP_LINK,{method:'POST',credentials:'omit',redirect:'follow',body:JSON.stringify({job,args})})).json()}
+ catch(e){throw new Error('The app couldn\'t be reached. Check your signal and try again.')}
+ if(r.error)throw new Error(r.error);return r.result}
+const readKey=()=>{try{return localStorage.getItem(KEEP)||''}catch(e){return''}},keepKey=v=>{try{v?localStorage.setItem(KEEP,v):localStorage.removeItem(KEEP);return true}catch(e){return false}};
+function load(v){if(v.places){AREAS={};for(const a in v.places.areas){const[n,ad,,short]=v.places.areas[a];AREAS[a]=[n,ad,[],short]}MAP=v.places}
+ for(const a in AREAS)AREAS[a][2]=[];
+ S.D={};for(const o of v.doors){const d={p:[],v:[],past:[],note:'',t:0,by:'',...o,id:o.a+'|'+o.x};S.D[d.id]=d;AREAS[d.a][2].push(d.x)}
+ Object.assign(S,{in:true,opening:false,role:v.role,who:v.who,title:v.title,F:v.fus||[],A:v.access||[],L:v.log||[]});
+ S.F=S.F.filter(f=>S.D[f.d]);S.L=S.L.filter(l=>S.D[l.d]);
+ if(S.door&&!S.D[S.door])S.door='';if(!C())S.tab='find';loadedAt=Date.now()}
+function signedOut(t){KEY='';keepKey('');if($('box').open)$('box').close();S=fresh0();AREAS={};MAP={sheets:[],pics:[]};past=[spot()];here=0;history.replaceState({i:0},'');draw();say(t)}
+const rid=()=>crypto.randomUUID();
+/* Sends one change. Gives back '' if it was saved, or what went wrong. */
+async function send(id,job,a,done){try{const r=await call('act',KEY,id,job,a);if(!r.ok){signedOut('You are signed out, or your access was removed.');return''}
+  load(r.view);draw();if(r.refuse)return r.refuse;say(done);return''}catch(e){return e.message}}
+/* For buttons that save right away, outside of a form */
+async function run(job,a,done){if(busy)return;busy=true;$('main').inert=true;say('Saving...',1);const bad=await send(rid(),job,a,done);busy=false;$('main').inert=false;if(bad)say(bad)}
+async function refresh(){if(!KEY||busy||$('box').open||$('main').contains(document.activeElement)&&/INPUT|SELECT/.test(document.activeElement.tagName))return;busy=true;
+ try{const r=await call('openApp',KEY,!S.in);if(!r.ok)signedOut('You are signed out, or your access was removed.');else if(!$('box').open){const y=scrollY;load(r.view);draw();scrollTo(0,y)}}catch(e){if(!S.in){S.opening=false;S.stuck=e.message;draw()}}busy=false}
+/* Gets the newest list when someone comes back to the app after a minute */
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.in&&Date.now()-loadedAt>6e4)refresh()});
+function doorRow(d,showArea){const n=names(d);return h('button',{type:'button',cls:'door',on:()=>go({door:d.id})},h('span',{},h('b',{},addr(d)),h('br'),n||h('span',{cls:'soft'},empty(d)),showArea&&where(d)?h('span',{cls:'soft'},h('br'),where(d)):''),
+ h('span',{cls:'r soft'},d.stop?h('span',{cls:'tag x'},'No contact'+(d.stopT?', '+new Date(d.stopT).toLocaleDateString('en-US',{month:'short',year:'numeric'}):'')):'',d.stop?h('br'):'',d.t?day(d.t):'No date'))}
+const SHIELD='<path d="M-34-30Q-18-24 0-36Q18-24 34-30Q46 18 0 42Q-46 18-34-30Z" fill="#1c4f9c" stroke="#fff" stroke-width="5"/><path d="M-34-30Q-18-24 0-36Q18-24 34-30L36-14H-36Z" fill="#b3141f"/><text y="19" style="fill:#fff;font-size:32px;font-weight:800">15</text>';
+function picture([title,sheet,box]){const m=MAP.sheets[sheet],N='http://www.w3.org/2000/svg',[bx,by,bw,bh]=box,s=document.createElementNS(N,'svg'),fs=bw*.0395,has=(x,w=0)=>x-w/2>=bx&&x+w/2<=bx+bw;
+ s.setAttribute('viewBox',box.join(' '));s.setAttribute('role','group');s.setAttribute('aria-label','Map of '+title);
+ const add=(p,t,o,txt)=>{const n=document.createElementNS(N,t);for(const k in o)n.setAttribute(k,o[k]);if(txt)n.textContent=txt;p.append(n);return n};
+ const words=(p,t,x,y,c,turn,z=fs)=>t.split('|').forEach((l,i,a)=>add(p,'text',{x,y:y+z*.35+(i-(a.length-1)/2)*z*1.08,'font-size':z,class:c,...(turn?{transform:`rotate(${turn===1?-90:turn} ${x} ${y})`}:{})},l));
+ const tap=(name,to)=>{const g=add(s,'g',{class:'tap',tabindex:0,role:'button','aria-label':name}),f=()=>go(to);g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}};return g};
+ m.lots.forEach(points=>add(s,'polygon',{points,class:'lot'}));
+ (m.streets||[]).forEach(points=>add(s,'polyline',{points,class:'st'}));(m.rounds||[]).forEach(([cx,cy,r])=>add(s,'circle',{cx,cy,r,class:'road'}));
+ m.roads.forEach(([x,y,width,height])=>add(s,'rect',{x,y,width,height,class:'road'}));
+ (m.gray||[]).filter(g=>has(g[2])).forEach(([t,points,x,y])=>{add(s,'polygon',{points,class:'gray'});words(s,t,x,y,'')});
+ m.big.filter(b=>has(b[3])).forEach(([a,t,points,x,y,grids,turn,slant])=>{const g=tap(AREAS[a][0],{area:a});add(g,'polygon',{points,class:'big'});
+  (grids||[]).forEach(([gx,gy,c,r,w,hh])=>{for(let i=0;i<c*r;i++)add(g,'rect',{x:gx+i%c*w,y:gy+Math.floor(i/c)*hh,width:w,height:hh,class:'unit'})});
+  if(slant)for(let i=0;i<14;i++)add(g,'rect',{x:-9,y:-9,width:16,height:16,class:'unit',transform:`translate(${1826-i*11.2} ${201+i*12.8}) rotate(-49)`});words(g,t,x,y,'w',turn)});
+ m.homes.filter(o=>has(o.x,o.w)).forEach(o=>{const d=Object.values(S.D).find(d=>d.x===o.door&&(!o.area||d.a===o.area));if(!d)return;const g=tap(addr(d),{door:d.id});add(g,'rect',{x:o.x-o.w/2,y:o.y-o.h/2,width:o.w,height:o.h,rx:2,class:'house'});words(g,o.n,o.x,o.y,'',0,Math.min(fs*1.05,(o.w-4)/(o.n.length*.58)))});
+ if(m.fwy&&bx+bw>1600||m.always){add(s,'polygon',{points:m.fwy[0],class:'fwy'});add(s,'polyline',{points:m.fwy[1],class:'dash'});m.fwy[2].forEach(([x,y])=>{add(s,'g',{transform:`translate(${x} ${y}) scale(${bw/900})`,'aria-hidden':'true'}).innerHTML=SHIELD})}
+ (m.names||[]).forEach(([t,x,y,turn])=>{if(has(x,110))words(s,t,x,y,'',turn,Math.min(fs,17))});
+ m.roads.forEach(([x,y,w,hh,t])=>{if(w>hh){const a=Math.max(x,bx),b=Math.min(x+w,bx+bw);if(b-a>90)words(s,t,(a+b)/2,y+hh/2,'',0,Math.min(fs,20))}else if(has(x+w/2))words(s,t,x+w/2,y+hh/2,'',1,Math.min(fs,Math.max(18,w*.8)))});
+ return h('section',{cls:'mapsec'},h('h3',{},title),s)}
+const map=()=>h('div',{cls:'maps'},MAP.pics.map(picture));
+
+function kinds(){const all=Object.values(S.D),k=S.kind;
+ if(!k)return h('div',{cls:'stack'},h('p',{cls:'soft'},'Tap a type to see every home with someone of that type. A home can be in more than one.'),h('div',{cls:'list'},Object.keys(KINDS).map(k=>h('button',{type:'button',cls:'door',on:()=>go({kind:k})},h('b',{},KINDS[k]),h('span',{cls:'soft'},doors(all.filter(d=>inKind(d,k)).length))))));
+ const hit=all.filter(d=>inKind(d,k));
+ return h('div',{cls:'stack'},plain('All member types',()=>go({kind:''})),h('h2',{},KINDS[k]),h('p',{cls:'soft'},k==='part'?doors(hit.length)+' where some people are members and some are not.':doors(hit.length)+'.'),
+  hit.length?h('div',{cls:'list'},hit.map(d=>{const r=doorRow(d,1),who=d.p.filter(p=>p.s===k);if(who.length&&who.length<d.p.length)r.firstChild.append(h('br'),h('span',{cls:'soft'},KINDS[k]+': '+who.map(p=>p.n).join(', ')));return r})):h('p',{},'No homes here yet.'))}
+/* Every no-contact home, oldest first, since those are the ones to try again */
+function stops(){const l=Object.values(S.D).filter(d=>d.stop).sort((a,b)=>a.stopT-b.stopT);
+ return h('div',{cls:'stack'},h('p',{cls:'soft'},doors(l.length)+(l.length?', oldest first. Ones over a year old may have someone new living there.':'.')),h('div',{cls:'list'},l.map(d=>doorRow(d,1))))}
+function find(){const res=h('div',{cls:'stack'}),q=h('input',{id:'q',type:'search',value:S.q,placeholder:'Address or name',autocomplete:'off'});
+ /* Both buttons stay up during a search. Tapping one clears the search. */
+ const chip=(v,l)=>{const on=!S.q.trim()&&S.view===v;return h('button',{type:'button',cls:on?'on':'','aria-pressed':String(on),on:()=>go({view:v,q:'',kind:''})},l)},chips=()=>h('div',{cls:'chips'},chip('map','Ward map'),chip('list','List of areas'),chip('type','Member types'),chip('stop','Do not contact'));
+ const body=()=>{const t=S.q.toLowerCase().replace(/#/g,'').split(/\s+/).filter(Boolean);
+  if(t.length){const hit=Object.values(S.D).filter(d=>{const s=(addr(d)+' '+where(d)+' '+AREAS[d.a][0]+' '+names(d)+(d.stop?' do not contact no contact':'')).toLowerCase().replace(/[#,]/g,' ').split(/\s+/);return t.every(w=>s.some(x=>/^\d+$/.test(w)&&t.length>1?x===w:x.startsWith(w)))});
+   res.replaceChildren(chips(),h('p',{cls:'soft',role:'status'},hit.length?hit.length+(hit.length===1?' door':' doors'):'No doors match. Try part of the address or a last name.'),h('div',{cls:'list'},hit.slice(0,40).map(d=>doorRow(d,1))),hit.length>40?h('p',{cls:'soft'},'Showing the first 40. Type more to narrow it down.'):'');return}
+
+  const all=Object.keys(AREAS);
+  res.replaceChildren(chips(),
+   S.view==='map'?h('div',{cls:'stack'},h('p',{cls:'soft'},'Tap a house to open its door, or a dark blue complex to see all its doors.'),map()):'',
+   S.view==='type'?kinds():'',S.view==='stop'?stops():'',
+   S.view==='list'?h('div',{cls:'list'},all.map(a=>h('button',{type:'button',cls:'door',on:()=>go({area:a})},h('span',{},h('b',{},AREAS[a][0]),AREAS[a][1]?h('span',{cls:'soft'},h('br'),AREAS[a][1]):''),h('span',{cls:'soft'},AREAS[a][2].length+(AREAS[a][2].length===1?' door':' doors'))))):'')};
+ q.addEventListener('input',()=>{S.q=q.value;body()});body();return[h('label',{},'Find a door',q),res]}
+
+function area(){const a=AREAS[S.area],yr=Date.now()-365*864e5,ds=Object.values(S.D).filter(d=>d.a===S.area),F={all:['All',()=>1],old:['Over a year old',d=>d.t&&d.t<yr],new:['Not visited yet',d=>!d.t]};
+ const show=ds.filter(F[S.flt][1]);
+ return[plain('Back',back),h('div',{},h('h2',{},a[0]),h('p',{cls:'soft'},a[1])),h('div',{cls:'chips'},Object.keys(F).map(k=>h('button',{type:'button',cls:S.flt===k?'on':'','aria-pressed':String(S.flt===k),on:()=>go({flt:k})},F[k][0]+' ('+ds.filter(F[k][1]).length+')'))),show.length?h('div',{cls:'list'},show.map(d=>doorRow(d))):h('p',{},'No doors here right now.')]}
+
+function visitLine(v){return h('div',{cls:'person'},h('div',{},h('b',{},VIS[v.k])),v.n?h('p',{},v.n):'',h('p',{cls:'soft'},full(v.t)+', '+v.by))}
+function door(){const d=S.D[S.door],fu=S.F.filter(f=>f.d===d.id);
+ const upd=!d.t?d.old?'From the old list, with no date':'Not visited yet':d.old?'Last updated '+day(d.t)+', from the old list':'Last updated '+full(d.t)+' by '+d.by;
+ return[plain('Back',back),
+ h('section',{cls:'plate'},h('h2',{},addr(d)),h('p',{},where(d))),h('p',{cls:'soft',style:'margin-top:-10px'},upd),
+ d.stop?h('div',{cls:'stop'},h('b',{},'Do not contact'+(d.stopT?', '+day(d.stopT):'')),h('div',{},'Someone here asked not to be visited.'+(!d.stopT?' The date is not known.':d.stopOld?' The date is from the old list.':'')),stale(d)?h('div',{style:'margin-top:6px'},'This is over a year old, so someone new may live here now. Ask the ward council before trying again.'):'',council()?h('div',{},h('button',{type:'button',cls:'btn',style:'margin-top:10px',on:()=>run('unstop',{d:d.id,rev:d.rev},'Warning removed.')},'Remove this warning')):''):'',
+ d.chk?h('div',{cls:'stack'},h('p',{},h('span',{cls:'tag y'},'Not checked yet'),' '+d.chk.what+', added by '+d.chk.by),checkBtns(d)):'',
+ W()?btn('Log a visit',()=>logVisit(d),'main'):h('p',{cls:'tag',style:'justify-self:start'},'View only'),
+ h('section',{cls:'stack'},h('div',{cls:'row btw'},h('h2',{},'Who lives here'),d.p.length?h('span',{cls:'tag'},home(d)):''),
+  d.p.length?h('div',{cls:'list'},d.p.map((p,i)=>h(W()?'button':'div',W()?{type:'button',cls:'door who',on:()=>edit(d,false,i)}:{cls:'door who'},h('span',{},h('b',{},p.n),h('br'),p.a==='Not sure'?'Age not sure':AGES[p.a],'. ',p.s==='unsure'?'Not sure if a member':stat(p.s)),W()?h('span',{cls:'cue'},'Change'):''))):h('p',{},empty(d)+'.'),
+  W()?h('div',{cls:'row'},d.p.length?btn('New people moved in',()=>edit(d,true)):btn('Add names',()=>edit(d))):''),
+ h('section',{cls:'stack'},h('h2',{},'Visit notes'),d.v.length?h('div',{cls:'list'},d.v.map(visitLine)):h('p',{cls:'soft'},'No visits logged yet.')),
+ C()?h('section',{cls:'priv'},h('h2',{},'Hidden from helpers'),
+  h('section',{},h('h3',{},'Follow-ups'),fu.length||W()?'':h('p',{},'None.'),fu.map(f=>fuRow(f,1)),W()?h('div',{},btn('Needs follow-up',()=>follow(d))):''),
+  h('section',{},h('h3',{},'Private notes'),h('p',{style:'white-space:pre-line'},d.note||'None yet.'),W()?h('div',{},btn(d.note?'Change private notes':'Add a private note',()=>priv(d))):''),
+  h('details',{},h('summary',{},'Past residents ('+d.past.length+')'),d.past.length?d.past.map(x=>h('div',{cls:'person'},h('b',{},x.names),h('p',{cls:'soft'},(x.from?x.from+'. ':'')+'Moved out '+full(x.to)+', marked by '+x.by))):h('p',{},'No one before this household is on record.'))):'']}
+function checkBtns(d){return!council()?'':h('div',{cls:'row'},btn('Looks right',()=>run('right',{d:d.id,rev:d.rev},'Checked.'),'main'),btn('Put it back',()=>run('putBack',{d:d.id,rev:d.rev},'The earlier information is back.')))}
+
+/* save() gives back [job, details, message], or false to stay open. The form closes only after the sheet has saved it. */
+function open(title,form,save,label='Save'){if(!W())return;const b=$('box'),id=rid(),bad=h('p',{role:'alert',style:'font-weight:600'}),ok=h('button',{cls:'btn main'},label),no=btn('Cancel',()=>b.close()),f=h('form',{},h('h2',{},title),form,bad,h('div',{cls:'row'},ok,no));let sending=false;
+ f.onsubmit=async e=>{e.preventDefault();if(sending)return;const x=save();if(!x)return;sending=true;ok.disabled=no.disabled=true;ok.textContent='Saving...';bad.textContent='';
+  const w=await send(id,...x);sending=false;ok.disabled=no.disabled=false;ok.textContent=label;if(w){bad.textContent=w;bad.scrollIntoView({block:'nearest'})}else b.close()};
+ b.oncancel=e=>{if(sending)e.preventDefault()};b.replaceChildren(f);b.showModal()}
+const sel=(o,v,p)=>h('select',p||{},Object.entries(Array.isArray(o)?Object.fromEntries(o.map(x=>[x,x])):o).map(([k,l])=>h('option',{value:k,selected:k===v},l)));
+function logVisit(d){const note=h('textarea',{id:'vnote',maxLength:1000}),err=h('p',{role:'alert'});
+ open('Log a visit at '+addr(d),[h('div',{cls:'pick',role:'radiogroup','aria-label':'What happened'},Object.keys(VIS).map(k=>h('label',{},h('input',{type:'radio',name:'k',value:k,id:'v-'+k}),VIS[k]))),err,h('label',{},'Short note, if you want one',note),h('p',{cls:'soft'},C()?'Helpers can see this note. Use private notes for anything sensitive.':'Everyone with access can see this note. Leave out anything sensitive.')],()=>{
+  const k=$('box').querySelector('input[name=k]:checked');if(!k){err.textContent='Pick what happened first.';return false}err.textContent='';
+  return['visit',{d:d.id,rev:d.rev,k:k.value,n:note.value},'Visit saved.']},'Save visit')}
+function edit(d,fresh,at){let L=fresh||!d.p.length?[P('','Not sure','unsure')]:d.p.map(p=>({...p}));const box=h('div',{cls:'stack'});
+ const rows=()=>box.replaceChildren(...L.map((p,i)=>{const n=h('input',{id:'pn'+i,value:p.n,maxLength:120,placeholder:'Name, or "older couple"','aria-label':'Name'}),a=sel(AGES,p.a,{id:'pa'+i,'aria-label':'Age group'}),s=sel(ST,p.s,{id:'ps'+i,'aria-label':'Member or not'});if(p.s==='member'){const w=new Option('Member (choose one)','member',true,true);w.disabled=w.hidden=true;s.prepend(w)}
+  n.oninput=()=>p.n=n.value;a.onchange=()=>p.a=a.value;s.onchange=()=>{p.s=s.value};return h('div',{cls:'edit'},n,a,s,plain('Remove '+(p.n||'this line'),()=>{L.splice(i,1);rows()}))}));rows();
+ open(fresh?'Who moved in?':'Who lives here',[fresh?h('p',{cls:'soft'},'The people listed now will move to past residents.'):'',box,h('div',{},btn('Add another person',()=>{L.push(P('','Not sure','unsure'));rows();$('pn'+(L.length-1)).focus()}))],()=>['people',{d:d.id,rev:d.rev,fresh:!!fresh,p:L},'Names saved.']);
+ /* Tapping a name lands on that person's line, with the cursor after the name */
+ if(at>=0){const n=$('pn'+at);n.focus();n.setSelectionRange(n.value.length,n.value.length);n.scrollIntoView({block:'center'})}}
+function priv(d){const n=h('textarea',{id:'pnote',value:d.note,maxLength:5000});open('Private notes',[h('label',{},'Helpers can\'t see this. The ward council and view-only people can.',n)],()=>['note',{d:d.id,rev:d.rev,n:n.value},'Private notes saved.'])}
+function follow(d){const w=h('input',{id:'fw',required:true,maxLength:500}),g=sel(GROUPS,'Not decided',{id:'fg'}),u=h('input',{id:'fd',type:'date'});open('Needs follow-up',[h('label',{},"What's needed",w),h('label',{},'Who is it for?',g),h('label',{},'By when, if it matters',u)],()=>['follow',{d:d.id,w:w.value,g:g.value,due:u.value},'Follow-up added.'])}
+const dueT=f=>f.due?new Date(f.due+'T23:59').getTime():Infinity;
+function fuRow(f,inDoor){const d=S.D[f.d];return h('div',{cls:'person'},h('b',{},f.w),inDoor?'':plain(addr(d)+(names(d)?', '+names(d):''),()=>go({door:d.id})),h('div',{cls:'row'},h('span',{cls:'tag'},f.g==='Not decided'?'Nobody assigned yet':f.g),f.due?h('span',{cls:'tag'+(dueT(f)<Date.now()?' y':'')},(dueT(f)<Date.now()?'Was due ':'Due ')+day(dueT(f))):''),h('p',{cls:'soft'},'Added '+day(f.t)+' by '+f.by),W()?h('div',{},btn('Done',()=>run('followDone',{id:f.id},'Follow-up done.'))):'')}
+function followups(){const l=S.F.filter(f=>S.fg==='All'||f.g===S.fg).sort((a,b)=>S.fs==='due'?dueT(a)-dueT(b):a.t-b.t),g=sel(['All',...GROUPS],S.fg,{id:'ff'}),s=sel({old:'Oldest first',due:'Due soonest'},S.fs,{id:'fs'});g.onchange=()=>go({fg:g.value});s.onchange=()=>go({fs:s.value});
+ return[h('h2',{},'Follow-ups'),h('div',{cls:'row'},h('label',{style:'flex:1'},'Show',g),h('label',{style:'flex:1'},'Sort by',s)),l.length?h('div',{cls:'list'},l.map(f=>fuRow(f))):h('p',{},'Nothing to follow up on here.')]}
+const checks=()=>Object.values(S.D).filter(d=>d.chk);
+/* Names with age group and member type, so the council can see exactly what changed */
+const each1=d=>d.p.map(p=>p.n+' ('+(p.a==='Not sure'?'age not sure':p.a)+'; '+(p.s==='unsure'?'not sure if a member':stat(p.s))+')'),full1=d=>each1(d).join(', ');
+function check(){const l=checks();return[h('h2',{},'Changes from helpers'),h('p',{cls:'soft'},'These already show in the app.'+(W()?' Mark each one right, or put back what was there.':' The ward council checks each one.')),l.length?h('div',{cls:'list'},l.map(d=>{const b=d.chk.before;return h('div',{cls:'person'},plain(addr(d),()=>go({door:d.id})),h('p',{},h('b',{},d.chk.what)),h('p',{},'Before: '+(full1(b)||'no names')),h('p',{},'Now: '+(full1(d)||'no names')+(d.stop?'. Do not contact.':'')),h('p',{cls:'soft'},full(d.chk.t)+', '+d.chk.by),checkBtns(d))})):h('p',{},'Nothing to check.')]}
+const todo=()=>S.L.filter(l=>l.rec&&l.ok&&!l.back&&!l.done);
+/* Says only what is different, so a long family isn't repeated */
+const diff=({k,was,now})=>{const L=(w,a)=>a.length?[w+a.join(', ')]:[];
+ if(k==='stop')return now;if(k==='in')return[...L('Moved in: ',now),...L('Before them: ',was)];if(k==='out')return L('Moved out: ',was);
+ if(was.length===now.length)return was.flatMap((x,i)=>x===now[i]?[]:['Before: '+x,'Now: '+now[i]]);
+ return[...L('Added: ',now.filter(x=>!was.includes(x))),...L('Taken off: ',was.filter(x=>!now.includes(x)))]};
+function chgRow(l,tick){const d=S.D[l.d];return h('div',{cls:'person'},plain(addr(d),()=>go({door:d.id,area:''})),h('p',{},h('b',{},CHG[l.k])),diff(l).map(x=>h('p',{},x)),h('p',{cls:'soft'},full(l.t)+', '+l.by),
+ l.back?h('div',{},h('span',{cls:'tag'},'Put back by the council')):!l.ok?h('div',{},h('span',{cls:'tag y'},'Not checked yet')):l.done?h('div',{cls:'row'},h('span',{cls:'tag'},'Done in Church account '+day(l.done)),clerk()?plain('Undo',()=>run('church',{id:l.id,done:false},'Back on the checklist.')):''):l.rec?h('div',{},tick?clerk()&&btn('Done in Church account',()=>run('church',{id:l.id,done:true},'Checked off.'),'main'):h('span',{cls:'tag y'},'On the ward clerk checklist')):'')}
+function changes(){const all=[...S.L].sort((a,b)=>b.t-a.t),t=todo().sort((a,b)=>a.t-b.t),wait=all.filter(l=>l.rec&&!l.ok&&!l.back);
+ const chip=(v,l)=>h('button',{type:'button',cls:S.lv===v?'on':'','aria-pressed':String(S.lv===v),on:()=>go({lv:v})},l);
+ const top=[h('div',{},h('h2',{},'Changes'),h('p',{cls:'soft'},'Helpers can\'t see this page.')),h('div',{cls:'chips two'},chip('all','Recent changes'),chip('todo','Ward clerk checklist ('+t.length+')'))];
+ if(S.lv==='todo')return[...top,h('p',{cls:'soft'},'For the ward clerk: new households, move-outs and name changes to copy into the Church account, oldest first. Each one stays until it is checked off. '+(clerk()?'Only you can check these off.':'Only the ward clerk can check these off.')),t.length?h('div',{cls:'list'},t.map(l=>chgRow(l,1))):h('p',{},'All caught up.'),
+  wait.length?h('section',{cls:'stack'},h('h3',{},'Waiting for the council to check'),h('p',{cls:'soft'},'A helper made these. They join the checklist once someone taps Looks right.'),h('div',{cls:'list'},wait.map(l=>chgRow(l)))):''];
+ const s=sel({31:'Past month',92:'Past 3 months',366:'Past year',0:'All time'},S.ls,{id:'ls'}),k=sel({all:'Every change',...CHG},S.lk,{id:'lk'});s.onchange=()=>go({ls:s.value});k.onchange=()=>go({lk:k.value});
+ const l=all.filter(x=>(S.ls==='0'||x.t>Date.now()-S.ls*864e5)&&(S.lk==='all'||x.k===S.lk));
+ return[...top,h('div',{cls:'row'},h('label',{style:'flex:1'},'From',s),h('label',{style:'flex:1'},'Show',k)),h('p',{cls:'soft',role:'status'},l.length+(l.length===1?' change':' changes')+', newest first.'),l.length?h('div',{cls:'list'},l.map(x=>chgRow(x))):h('p',{},'No changes like that in this time.')]}
+function people(){const add=()=>{const n=h('input',{id:'an',required:true,maxLength:80}),e=h('input',{id:'ae',type:'email',required:true}),r=sel(clerk()?{h:'Helper',v:'View only',c:'Ward council'}:{h:'Helper'},'h',{id:'ar'});open('Invite someone',[h('label',{},'Name',n),h('label',{},'Email',e),h('label',{},'What they can do',r),h('p',{cls:'soft'},(clerk()?'View only sees everything, private notes included, but can\'t change anything. Only you can add View only or Ward council. Everyone else on the council can invite helpers.':'Only the ward clerk can add ward council or view-only people.')+' They\'ll get an email with the link.')],()=>['invite',{n:n.value,e:e.value,r:r.value},'Added. The link was emailed to them.'],'Add')};
+ return[h('div',{cls:'row btw'},h('h2',{},'Who has access'),W()?btn('Invite someone',add,'main'):''),['c','h','v'].map(r=>h('section',{cls:'stack'},h('h3',{},{c:'Ward council',h:'Helpers',v:'View only'}[r]),h('div',{cls:'list'},S.A.filter(a=>a.r===r||r==='c'&&a.r==='k').map(a=>h('div',{cls:'row btw',style:'padding:10px 0'},h('span',{},h('b',{},a.n),h('br'),h('span',{cls:'soft'},a.e)),a.r==='k'?h('span',{cls:'soft'},'Ward clerk'):clerk()||council()&&a.r==='h'?btn('Remove',()=>{if(confirm('Remove '+a.n+'? They won\'t be able to open the door list any more.'))run('remove',{e:a.e},a.n+' no longer has access.')}):'')))))]}
+function sign(){if(S.opening)return[h('p',{role:'status'},'Opening the door list...')];if(S.stuck)return[h('p',{role:'alert'},S.stuck),h('div',{},btn('Try again',()=>{S.stuck='';S.opening=true;draw();refresh()},'main'))];
+ const m=h('input',{id:'se',type:'email',required:true,autocomplete:'email'}),c=h('input',{id:'sc',inputMode:'numeric',maxLength:6,pattern:'[0-9]{6}',required:true,autocomplete:'one-time-code'}),bad=h('p',{role:'alert',style:'font-weight:600'}),f=h('form',{cls:'stack'});
+ const work=async(b,job)=>{if(b.disabled)return;const t=b.textContent;b.disabled=true;b.textContent='One moment...';bad.textContent='';try{await job()}catch(e){bad.textContent=e.message}b.disabled=false;b.textContent=t};
+ const one=()=>{bad.textContent='';const b=h('button',{cls:'btn main'},'Email me a code');f.replaceChildren(h('h2',{},'Sign in'),h('label',{},'Your email',m),bad,b);f.onsubmit=e=>{e.preventDefault();work(b,async()=>{await call('askForCode',m.value);two()})}};
+ const two=()=>{c.value='';const b=h('button',{cls:'btn main'},'Sign in');f.replaceChildren(h('h2',{},'Type your code'),h('p',{},'If that email is on the list, a 6-digit code is on its way. Check your spam folder if you don\'t see it.'),h('label',{},'6-digit code',c),bad,b,h('p',{cls:'soft'},'This phone will stay signed in for 30 days.'),plain('Use a different email or get a new code',one));
+  f.onsubmit=e=>{e.preventDefault();work(b,async()=>{const r=await call('signIn',m.value,c.value);if(!r.ok){bad.textContent='That code didn\'t work. Check it, or get a new one.';return}KEY=r.key;const kept=keepKey(KEY);load(r.view);draw();scrollTo(0,0);say(kept?'Signed in.':'Signed in, but this browser won\'t remember you.')})};c.focus()};one();return[f]}
+function draw(){document.title=S.title;$('name').textContent=S.title;$('out').hidden=!S.in;
+ const tabs=!S.in?[]:[['find','Find',0],...(C()?[['fu','Follow-ups',S.F.length],['chk','To check',checks().length],['log','Changes',todo().length],['who','People',0]]:[])];
+ $('nav').hidden=tabs.length<2;$('nav').replaceChildren(...tabs.map(([k,l,n])=>h('button',{type:'button',cls:S.tab===k&&!S.door?'on':'',on:()=>go({tab:k,door:'',area:'',q:''})},l,n?h('b',{},n):'')));
+ $('main').replaceChildren(...(!S.in?sign():S.door?door():S.tab==='fu'?followups():S.tab==='chk'?check():S.tab==='log'?changes():S.tab==='who'?people():S.area?area():find()).flat(9).filter(Boolean))}
+$('out').onclick=async()=>{if(busy)return;busy=true;say('Signing out...',1);try{await call('signOut',KEY);signedOut('You are signed out.')}catch(e){say(e.message)}busy=false};
+KEY=readKey();history.replaceState({i:0},'');if(KEY){S.opening=true;draw();refresh()}else draw();
+}
 </script></body></html>
